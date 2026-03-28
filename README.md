@@ -67,35 +67,6 @@ All visualizations used for EDA and model comparison are saved in the `docs/` fo
 | `roc_curves.png` | ROC curves for all models |
 | `feature_importance.png` | Top 15 most important features |
 
----
-
-## 🧠 Business Insights
-
-This project doesn't just build a predictive model — it translates data into business value:
-
-| Insight | Business Impact |
-|---------|----------------|
-| **~27% of customers churn** | Serious revenue leakage requiring immediate attention |
-| **Month-to-month contracts: 42.7% churn** | 4.7x higher than 2-year contracts (9.1%) |
-| **Short-tenure users (<12 months): 45.6% churn** | Critical retention window in first year |
-| **Electronic check users: 45.2% churn** | 3x higher than auto-pay users (15.4%) |
-| **Fiber optic customers: 41.9% churn** | Service quality concerns need addressing |
-| **No online security: 41.3% churn** | 26% improvement with security services |
-
-
-
-## 💼 Business Recommendations
-
-| Strategy | Explanation | Expected Impact |
-|----------|-------------|-----------------|
-| **🎯 Target short-tenure users** | Offer onboarding perks, welcome incentives, and early engagement programs | 15-20% reduction in early churn |
-| **📄 Encourage long-term contracts** | Provide 10-15% discounts to switch from month-to-month to annual contracts | 30% reduction in month-to-month churn |
-| **💳 Avoid churn-prone payment methods** | Implement auto-pay incentives ($5-10/month discount) to convert electronic check users | 25% conversion rate, 40% lower churn |
-| **🔒 Bundle security services** | Package Online Security + Tech Support at discounted rates | 25% reduction for customers without security |
-| **📢 Use model predictions** | Export churn scores weekly to customer support and marketing teams | Proactive, targeted retention campaigns |
-| **🏆 Implement loyalty program** | Rewards at 12, 24, 36-month milestones | 15-25% improvement in long-term retention |
-
----
 
 ## 🛠️ Technologies Used
 
