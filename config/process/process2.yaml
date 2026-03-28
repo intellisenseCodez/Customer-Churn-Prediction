@@ -1,0 +1,40 @@
+# Data Processing Configuration - Stage 2
+
+encoding:
+  categorical_columns:
+    - gender
+    - Partner
+    - Dependents
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+    - tenure_group
+    - value_tier
+
+scaling:
+  method: "standard"
+  columns: "all_numeric"
+
+target:
+  name: "Churn"
+  mapping:
+    Yes: 1
+    No: 0
+
+output:
+  processed_data: "data/processed/processed_data.pkl"
+  X_train: "data/processed/X_train.pkl"
+  X_test: "data/processed/X_test.pkl"
+  y_train: "data/processed/y_train.pkl"
+  y_test: "data/processed/y_test.pkl"
+  features: "data/processed/features.pkl"
+  scaler: "data/processed/scaler.pkl"

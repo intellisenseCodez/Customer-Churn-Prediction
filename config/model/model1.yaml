@@ -1,0 +1,28 @@
+# Random Forest Model Configuration
+
+model:
+  name: "Random Forest"
+  type: "classifier"
+  version: "1.0"
+  
+parameters:
+  n_estimators: 200
+  max_depth: 10
+  min_samples_split: 5
+  min_samples_leaf: 2
+  class_weight: "balanced"
+  random_state: 42
+  n_jobs: -1
+
+features:
+  - tenure
+  - monthly_charges
+  - total_charges
+  - contract_type
+  - payment_method
+  - online_security
+  - tech_support
+  - internet_service
+  - paperless_billing
+  - avg_monthly_charge
+  - services_count

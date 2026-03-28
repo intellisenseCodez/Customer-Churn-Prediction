@@ -1,0 +1,44 @@
+stages:
+  process_data:
+    cmd: python src/process.py
+    deps:
+      - data/raw/customer_churn.xlsx
+      - src/process.py
+      - config/main.yaml
+    outs:
+      - data/processed/processed_data.pkl
+    metrics:
+      - data/processed/processing_metrics.json:
+          cache: false
+  
+  train_model:
+    cmd: python src/train_model.py
+    deps:
+      - data/processed/processed_data.pkl
+      - src/train_model.py
+      - config/main.yaml
+      - config/model/model1.yaml
+      - config/model/model2.yaml
+    outs:
+      - models/best_model.pkl
+      - models/feature_importance.csv
+    metrics:
+      - metrics.json:
+          cache: false
+  
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - models/best_model.pkl
+      - data/processed/processed_data.pkl
+      - src/evaluate.py
+    outs:
+      - docs/confusion_matrix.png
+      - docs/roc_curve.png
+      - docs/precision_recall_curve.png
+    metrics:
+      - evaluation_metrics.json:
+          cache: false
+    plots:
+      - roc_curve.json:
+          cache: false

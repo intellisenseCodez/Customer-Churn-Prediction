@@ -1,0 +1,35 @@
+# Data Processing Configuration - Stage 1
+
+input:
+  file: "data/raw/customer_churn.xlsx"
+  sheet: "Sheet1"
+
+cleaning:
+  drop_columns:
+    - customerID
+  convert_types:
+    SeniorCitizen: "int"
+    tenure: "int"
+  fix_missing:
+    TotalCharges:
+      method: "fillna"
+      value: "MonthlyCharges"
+
+feature_engineering:
+  tenure_groups:
+    bins: [0, 12, 24, 48, 60, 100]
+    labels: ["0-1 year", "1-2 years", "2-4 years", "4-5 years", "5+ years"]
+  avg_monthly_charge:
+    formula: "TotalCharges / (tenure + 1)"
+  services_count:
+    columns:
+      - PhoneService
+      - MultipleLines
+      - InternetService
+      - OnlineSecurity
+      - OnlineBackup
+      - DeviceProtection
+      - TechSupport
+      - StreamingTV
+      - StreamingMovies
+    condition: "!= 'No'"
